@@ -1,0 +1,40 @@
+Projekt obsahuje dva Node.js servery – restauraci a kurýra – které spolu komunikují přes webhooky. 
+
+Restaurace odešle objednávku, kurýr ji asynchronně zpracuje a postupně vrací podepsané notifikace o stavu (připravuje se, rozváží se, doručeno).
+
+
+-------------------------------
+JAK SPUSTIT
+-------------------------------
+
+1. V TERMINÁLU:
+
+cd ../restaurant
+npm install
+
+2. V DRUHÉM TERMINÁLU:
+
+cd restaurant
+node src/server.js
+
+VÝSTUP V KONZOLI: "Restaurant runs on http://localhost:3001"
+
+cd kuryr
+node src/server.js
+
+VÝSTUP V KONZOLI: "Courier runs on http://localhost:3000"
+
+3. V TŘETÍM TERMINÁLU: 
+
+cd restaurant
+node src/send.js
+
+
+-------------------------------------
+ZOBRAZENÍ WEBOVÉ STRÁNKY: 
+-------------------------------------
+
+Otevři prohlížeč a zadej:
+http://localhost:3001
+
+

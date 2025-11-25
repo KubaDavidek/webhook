@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Stavy objednávek – Restaurace</title>
+    <link rel="stylesheet" href="">
+    
+</head>
+<body>
+
+<header>📦 Přehled objednávek</header>
+
+<div id="container"></div>
+
+<footer>
+    Automatická aktualizace každou 1 sekundu
+</footer>
+
+<script>
+    function getStatusClass(status) {
+        if (status.includes("připravuje")) return "preparing";
+        if (status.includes("Rozváží")) return "delivering";
+        if (status.includes("Doručeno")) return "done";
+        return "";
+    }
+
+    function loadOrders() {
+        fetch('/orders')
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById('container');
+                container.innerHTML = '';
+
+                Object.entries(data).forEach(([id, status]) => {
+                    const div = document.createElement('div');
+                    div.className = 'order ' + getStatusClass(status);
+
+                    div.innerHTML = `
+                        <div class="order-id">🆔 Objednávka: <b>${id}</b></div>
+                        <div class="order-status">📍 Stav: ${status}</div>
+                    `;
+
+                    container.appendChild(div);
+                });
+            });
+    }
+
+    setInterval(loadOrders, 1000);
+    loadOrders();
+</script>
+
+</body>
+</html>

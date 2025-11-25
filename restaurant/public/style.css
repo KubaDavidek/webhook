@@ -1,0 +1,69 @@
+ /* CSS vygeneroané pomocí AI   */
+        body {
+            font-family: system-ui, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f3f4f6;
+        }
+
+        header {
+            background: #0d6efd;
+            color: white;
+            padding: 18px 24px;
+            font-size: 24px;
+            font-weight: 600;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+
+        #container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .order {
+            background: white;
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            border-left: 8px solid #ccc;
+            transition: 0.3s;
+        }
+
+        .order:hover {
+            transform: translateY(-3px);
+        }
+
+        .order-id {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .order-status {
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        
+        .preparing {
+            border-left-color: #ffc107; 
+        }
+
+        .delivering {
+            border-left-color: #0dcaf0; 
+        }
+
+        .done {
+            border-left-color: #198754; 
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #888;
+            font-size: 13px;
+        }
+    
